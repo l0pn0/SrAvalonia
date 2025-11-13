@@ -1,0 +1,29 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="SrAvalonia.MainWindow"
+        Title="SrAvalonia"
+		Icon="logo/Мозаика.ico">
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="100"/>
+			<RowDefinition Height="*"/>
+		</Grid.RowDefinitions>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="*"/>
+			<ColumnDefinition Width="Auto"/>
+		</Grid.ColumnDefinitions>
+
+		<StackPanel Grid.Row="0" Grid.Column="0" Margin="10" Orientation="Horizontal" HorizontalAlignment="Center">
+			<Button x:Name="btnMaterials" Content="Материалы" Width="150" Margin="5" Click="Button_Click_1"/>
+			<Button Name="btnSuppliers" Content="Поставщик" Click="Button_Click_2"/>
+			<Button Name="btnCal" Content="Калькультр" Click="Button_Click_3"/>
+		</StackPanel>
+
+		<Image Grid.Row="0" Grid.Column="1" Source="/logo/Мозаика.png" Margin="10" HorizontalAlignment="Right"/>
+
+		<ContentControl x:Name="mainControl" Grid.Row="1" Grid.ColumnSpan="2"/>
+	</Grid>
+</Window>

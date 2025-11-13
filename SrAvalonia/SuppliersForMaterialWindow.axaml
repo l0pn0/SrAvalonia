@@ -1,0 +1,21 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="SrAvalonia.SuppliersForMaterialWindow"
+        Title="SuppliersForMaterialWindow">
+	<Grid>
+		<StackPanel Margin="20">
+			<TextBlock Name="MaterialNameTextBlock" Text="Поставщики для: " FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+			<DataGrid Name="dgSuppliers" AutoGenerateColumns="False" IsReadOnly="True">
+				<DataGrid.Columns>
+					<DataGridTextColumn Header="Имя поставщика" Binding="{Binding Supplier.SupplierName}" Width="250"/>
+					<DataGridTextColumn Header="Тип" Binding="{Binding Supplier.SupplierType.SupplierTypeName}" Width="200"/>
+					<DataGridTextColumn Header="Рейтинг" Binding="{Binding Supplier.Rating}" Width="100"/>
+					<DataGridTextColumn Header="Дата начала сотрудничества" Binding="{Binding Supplier.StartDate, StringFormat='dd.MM.yyyy'}" Width="150"/>
+				</DataGrid.Columns>
+			</DataGrid>
+		</StackPanel>
+	</Grid>
+</Window>

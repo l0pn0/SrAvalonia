@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="SrAvalonia.MaterialsPage">
+  <Grid>
+     <StackPanel>
+         <Button Content="Добавить Материал" Name="AddMaterial" Click="AddMaterial_Click"></Button>
+		 <DataGrid Name="dgMaterials">
+		  <DataGrid.Columns>
+			  <DataGridTextColumn Header="Name" Binding="{Binding MaterialName}" Width="150"/>
+			  <DataGridTextColumn Header="Type" Binding="{Binding MaterialType.MaterialTypeName}" Width="200"/>
+			  <DataGridTextColumn Header="Unit" Binding="{Binding Unit.UnitName}" Width="150"/>
+			  <DataGridTextColumn Header="Price" Binding="{Binding UnitCost}" Width="150"/>
+			  <DataGridTextColumn Header="Stock" Binding="{Binding StockQuantity}" Width="200"/>
+			  <DataGridTextColumn Header="MinStock" Binding="{Binding MinQuantity}" Width="150"/>
+			  <DataGridTextColumn Header="PackageQty" Binding="{Binding PackageQuantity}" Width="150"/>
+                <DataGridTemplateColumn Header="Action" Width="150">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Name="btnEditMaterial" Content="Edit" Margin="2" Tag="{Binding}" Click="btnEditMaterial_Click"/>
+                                <Button Content="Удалить" Margin="2" Tag="{Binding}" Click="btnDeleteMaterial_Click"/>
+				
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+			  <DataGridTemplateColumn Header="Supplier" Width="100">
+				  <DataGridTemplateColumn.CellTemplate>
+					  <DataTemplate>
+						  <Button Content="Поставщик" Margin="2" Tag="{Binding}" Click="Button_Click_1"/>
+					  </DataTemplate>
+				  </DataGridTemplateColumn.CellTemplate>
+			  </DataGridTemplateColumn>
+            </DataGrid.Columns>
+      </DataGrid>
+     </StackPanel>
+	  
+  </Grid>
+</UserControl>

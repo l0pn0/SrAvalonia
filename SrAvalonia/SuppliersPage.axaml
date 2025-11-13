@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="SrAvalonia.SuppliersPage">
+	<Grid>
+		<StackPanel>
+			<Button Content="AddSupplier" Name="AddSupplier" Click="AddSupplier_Click"></Button>
+			<DataGrid Name="dgSuppliers">
+				<DataGrid.Columns>
+					<DataGridTextColumn Header="Name" Binding="{Binding SupplierName}" Width="150"/>
+					<DataGridTextColumn Header="Type" Binding="{Binding SupplierType.SupplierTypeName}" Width="200"/>
+					<DataGridTextColumn Header="Inn" Binding="{Binding TaxNumber}" Width="150"/>
+					<DataGridTextColumn Header="Rating" Binding="{Binding Rating}" Width="150"/>
+					<DataGridTextColumn Header="StartDate" Binding="{Binding StartDate}" Width="200"/>
+					<DataGridTemplateColumn Header="Action" Width="150">
+						<DataGridTemplateColumn.CellTemplate>
+							<DataTemplate>
+								<StackPanel Orientation="Horizontal">
+									<Button Name="btnEditSupplier" Content="Edit" Margin="2" Tag="{Binding}" Click="btnEditSupplier_Click"/>
+									<Button Content="Delete" Margin="2" Tag="{Binding}" Click="btnDeleteSupplier_Click"/>
+								</StackPanel>
+							</DataTemplate>
+						</DataGridTemplateColumn.CellTemplate>
+					</DataGridTemplateColumn>
+				</DataGrid.Columns>
+			</DataGrid>
+		</StackPanel>
+	</Grid>
+</UserControl>

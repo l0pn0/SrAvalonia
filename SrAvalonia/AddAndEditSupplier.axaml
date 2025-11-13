@@ -1,0 +1,33 @@
+<Window xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="SrAvalonia.AddAndEditSupplier"
+			 Title="AddAndEditSupplier">
+	<Grid>
+		<StackPanel Margin="20">
+			<Label Content="Name"/>
+			<TextBox Text="{Binding SupplierName, Mode=TwoWay}"/>
+			<Label Content="Type"/>
+			<ComboBox Name="cmbType">
+				<ComboBox.ItemTemplate>
+					<DataTemplate>
+						<TextBlock Text="{Binding SupplierTypeName}"/>
+					</DataTemplate>
+				</ComboBox.ItemTemplate>
+			</ComboBox>
+			<Label Content="Inn"/>
+			<TextBox Text="{Binding Inn, Mode=TwoWay}"/>
+			<Label Content="Rating"/>
+			<TextBox Text="{Binding Rating, Mode=TwoWay}"/>
+			<Label Content="StartDate"/>
+			<DatePicker Name="dpStartDate"/>
+
+			<StackPanel Orientation="Horizontal" >
+				<Button Name="btnClose" Content="Закрыть" Click="btnClose_Click"/>
+				<Button Name="btnSave" Content="Сохранить" Click="btnSave_Click"/>
+			</StackPanel>
+		</StackPanel>
+	</Grid>
+</Window>
